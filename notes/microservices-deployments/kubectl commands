@@ -1,0 +1,21 @@
+kubectl create namespace db
+
+kubectl delete all --all
+kubectl delete all --all -n db
+kubectl delete pvc --all -n db
+
+
+kubectl get all 
+kubectl get all -n db
+kubectl get pvc -n db
+
+
+
+user-database-service.db.svc.cluster.local
+│        │              │    │     │
+│        │              │    │     └── Top-level domain of the cluster DNS
+│        │              │    └──────── DNS subdomain for services
+│        │              └───────────── Namespace (your service is in `db`)
+│        └──────────────────────────── Name of your Service object
+
+

@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eureka-server-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: eurekaserverpod
+  template:
+    metadata:
+      labels:
+        app: eurekaserverpod
+    spec:
+      containers:
+      - name: eurekaserver
+        image: javaexpress/eureka-ms:41.0.monitoring
+        ports:
+        - containerPort: 8761
+        env:
+        - name: SPRING_APPLICATION_NAME
+          value: "eurekaserver"  
+        - name: EUREKA_SERVER
+          value: "eureka-service"  
+        - name: SPRING_PROFILES_ACTIVE
+          value: "cloud"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: eureka-service
+spec:
+  selector:
+    app: eurekaserverpod
+  type: LoadBalancer
+  ports:
+    - protocol: TCP
+      port: 8761
+      targetPort: 8761

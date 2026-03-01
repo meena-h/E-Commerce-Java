@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cart-service-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cart-service
+  template:
+    metadata:
+      labels:
+        app: cart-service
+    spec:
+      containers:
+        - name: cart-service
+          image: javaexpress/cart-ms:41.0.monitoring
+          ports:
+            - containerPort: 8052
+          env:
+            - name: DB_HOST
+              value: cart-database-service
+            - name: DB_NAME
+              value: cartdb
+            - name: DB_USERNAME
+              value: root
+            - name: DB_PASSWORD
+              value: root
+            - name: DB_PORT
+              value: "3306"
+            - name: SPRING_APPLICATION_NAME
+              value: cart-service
+            - name: SPRING_PROFILES_ACTIVE
+              value: cloud
+            - name: EUREKA_SERVER
+              value: eureka-service
+            - name: ZIPKIN_SERVER
+              value: zipkin-service
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cart-service
+spec:
+  selector:
+    app: cart-service
+  type: LoadBalancer
+  ports:
+    - protocol: TCP
+      port: 8052
+      targetPort: 8052

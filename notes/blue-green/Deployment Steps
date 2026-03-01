@@ -1,0 +1,40 @@
+
+📌 Deployment Flow
+--------------------
+Deploy eureka-blue-deployment.yml
+Apply eureka-service.yml (targets version: blue)
+Later deploy eureka-green-deployment.yml (new version)
+Test the green deployment (via kubectl port-forward, etc.)
+Update the eureka-service.yml selector to point to version: green
+If green is stable, delete blue deployment
+
+
+🚀 What is Blue-Green Deployment?
+---------------------------------
+Blue-Green Deployment is a zero-downtime deployment strategy** where you run two separate environments** (blue and green),
+but only one receives live traffic at a time**.
+
+🎯 Purpose
+
+- Safely release new versions of your application
+- Avoid downtime during deployment
+- Easily rollback if something goes wrong
+
+🔵🟢 **How It Works**
+
+| Step | Action |
+|------|--------|
+| 🔵 **Blue** is the current live version. |
+| 🟢 You deploy the new version to **Green** (inactive). |
+| ✅ Test the Green deployment without affecting users. |
+| 🔁 Switch the service (load balancer) from Blue ➡️ Green. |
+| 🗑️ Optional: Delete the Blue environment if Green is stable. |
+| 🧯 If Green fails, rollback by pointing service back to Blue. |
+
+
+### 💡 Benefits
+- ✅ Zero downtime
+- ✅ Instant rollback
+- ✅ Safe testing of new releases
+- ✅ No need to stop the live app
+

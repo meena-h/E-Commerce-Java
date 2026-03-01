@@ -1,0 +1,1 @@
+docker compose -f multiple-kafka.yml up

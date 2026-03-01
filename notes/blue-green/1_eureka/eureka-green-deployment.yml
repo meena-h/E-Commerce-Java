@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eureka-server-green
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: eurekaserver
+      version: green
+  template:
+    metadata:
+      labels:
+        app: eurekaserver
+        version: green
+    spec:
+      containers:
+        - name: eurekaserver
+          image: javaexpress/eureka-server:newversion
+          ports:
+            - containerPort: 8761
+          env:
+            - name: SPRING_APPLICATION_NAME
+              value: "eurekaserver"
+            - name: SPRING_PROFILES_ACTIVE
+              value: "cloud"
+            - name: SERVER_PORT
+              value: "8761"

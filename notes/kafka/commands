@@ -1,0 +1,3 @@
+docker-compose -f multiple-kafka.yml up
+docker-compose -f multiple-kafka.yml down
+

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: springboot-service-api
+spec:
+  selector:
+    app: springboot-app
+  type: LoadBalancer
+  ports:
+    - protocol: TCP
+      port: 8021 # outisde port number 
+      targetPort: 8090 #pod container port

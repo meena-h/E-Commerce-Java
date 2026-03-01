@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-database-deployment
+spec:
+  selector: 
+    matchLabels:
+      app: user-database
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels: 
+        app: user-database
+    spec:
+      containers:
+        - image: mysql:5.7
+          name: mysql
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              value: root
+            - name: MYSQL_DATABASE
+              value: userdb
+          ports:
+            - containerPort: 3306
+              name: mysql
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-database-service
+spec:
+  ports:
+    - port: 3309
+      targetPort: 3306
+  selector: 
+    app: user-database
+  type: LoadBalancer

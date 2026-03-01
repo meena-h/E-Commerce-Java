@@ -1,0 +1,47 @@
+kubectl create namespace logging
+
+kubectl apply -f 0_elasticsearch-deployment.yaml
+http://localhost:9200
+
+
+kubectl apply -f 1_kibana-deployment.yaml
+http://localhost:5601/
+
+kubectl apply -f 2_fluentd-service-account.yaml
+kubectl apply -f 3_fluentd-rbac.yaml
+kubectl apply -f 4_fluentd-daemonset.yaml
+
+verify logs
+http://localhost:9200/_cat/indices?v
+
+Step-by-Step: Create an Index Pattern in Kibana
+----------------------------------------------
+Go to your Kibana dashboard.
+In the left-hand menu, click on Dashboard 
+Create Index : *
+Click on Discover
+
+Search in Kibana 
+----------------
+log:67f1ee793781fab548ac88bfad72b870*
+log: "*ERROR*"
+kubernetes.container_name: "payment-service"
+kubernetes.pod_name: "payment-service-deployment-68f7ddb585-tkqqm"
+log: "*Payment Id not found in Db*"
+kubernetes.container_name: "payment-service" and log: "*Payment Id not found in Db*"
+@timestamp >= "2025-04-06T03:00:00.000Z" and @timestamp <= "2025-04-06T03:10:00.000Z"
+
+
+Delete FluentId 
+---------------
+kubectl delete namespace logging
+kubectl get daemonsets --all-namespaces
+kubectl delete daemonset fluentd -n logging
+kubectl get daemonsets -n logging
+
+kubectl delete configmap fluentd-config -n logging
+kubectl delete serviceaccount fluentd -n logging
+kubectl delete clusterrole fluentd
+kubectl delete clusterrolebinding fluentd
+
+

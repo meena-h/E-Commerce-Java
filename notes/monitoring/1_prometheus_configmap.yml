@@ -1,0 +1,52 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+  labels:
+    app: prometheus
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 5s
+      evaluation_interval: 5s
+    scrape_configs:
+      - job_name: "userservice"
+        metrics_path: '/actuator/prometheus'
+        static_configs:
+          - targets: ["user-service:8050"]
+      - job_name: "productservice"
+        metrics_path: '/actuator/prometheus'
+        static_configs:
+          - targets: ["product-service:8051"]
+      - job_name: "cartservice"
+        metrics_path: '/actuator/prometheus'
+        static_configs:
+          - targets: ["cart-service:8052"]
+      - job_name: "orderservice"
+        metrics_path: '/actuator/prometheus'
+        static_configs:
+          - targets: ["order-service-api:8053"]
+      - job_name: "paymentservice"
+        metrics_path: '/actuator/prometheus'
+        static_configs:
+          - targets: ["payment-service-api:8054"]
+      - job_name: "shippingservice"
+        metrics_path: '/actuator/prometheus'
+        static_configs:
+          - targets: ["shipping-service-api:8055"]
+      - job_name: "favouriteservice"
+        metrics_path: '/actuator/prometheus'
+        static_configs:
+          - targets: ["favourite-service-api:8056"]
+      - job_name: "apigateway"
+        metrics_path: '/actuator/prometheus'
+        static_configs:
+          - targets: ["api-gateway-api:8058"]
+      - job_name: "eurekaserver"
+        metrics_path: '/actuator/prometheus'
+        static_configs:
+          - targets: ["eureka-service:8761"]
+      - job_name: "zipkin"
+        metrics_path: '/actuator/prometheus'
+        static_configs:
+          - targets: ["zipkin-service:9411"]
